@@ -1,0 +1,23 @@
+# Render Blueprint: deploys the Sahaay API (backend/) as a Node web service.
+services:
+  - type: web
+    name: sahaay-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATABASE_URL
+        sync: false # paste your Neon connection string in the Render dashboard
+      - key: GROQ_API_KEY
+        sync: false # paste your Groq key in the Render dashboard
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_FAST_MODEL
+        value: openai/gpt-oss-20b
+      - key: CORS_ORIGIN
+        value: "*"
