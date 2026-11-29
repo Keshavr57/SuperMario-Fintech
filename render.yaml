@@ -19,5 +19,3 @@ services:
         value: openai/gpt-oss-120b
       - key: GROQ_FAST_MODEL
         value: openai/gpt-oss-20b
-      - key: CORS_ORIGIN
-        value: "*"

@@ -101,7 +101,6 @@ npm start                 # http://localhost:5050
 | `DATABASE_URL` | Your Neon Postgres connection string |
 | `GROQ_API_KEY` | Your Groq key (starts with `gsk_`). Optional, but needed for AI text and voice understanding. |
 | `GROQ_MODEL` | Main AI model, default `openai/gpt-oss-120b`. `GROQ_FAST_MODEL` (default `openai/gpt-oss-20b`) is used for live translation. If one model is rate-limited, the app switches to another automatically. |
-| `CORS_ORIGIN` | Frontend URL(s), comma-separated |
 
 On first start the server creates the tables and the demo user **Divya** automatically. To wipe and re-create the demo data at any time:
 
@@ -132,7 +131,7 @@ cd frontend
 npm run build             # outputs frontend/dist
 ```
 
-If the API is on a different domain, build with `VITE_API_URL=https://your-api.example.com npm run build` and add that frontend URL to `CORS_ORIGIN` on the backend.
+If the API is on a different domain, build with `VITE_API_URL=https://your-api.example.com npm run build`. The backend allows all origins, so no CORS setup is needed.
 
 ## API overview
 

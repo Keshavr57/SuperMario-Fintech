@@ -17,7 +17,7 @@ import { groqEnabled, loadTranslationCache } from './groq.js';
 import { q } from './db.js';
 
 const app = express();
-app.use(cors({ origin: (process.env.CORS_ORIGIN || '*').split(','), allowedHeaders: ['Content-Type', 'x-lang'] }));
+app.use(cors()); // open to all origins
 app.use(express.json({ limit: '100kb' }));
 // Express 5 leaves req.body undefined when no JSON is sent; routes expect an object
 app.use((req, _res, next) => { if (!req.body) req.body = {}; next(); });
